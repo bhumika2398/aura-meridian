@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Meridian — Luxury Clifftop Resort, Gokarna, Karnataka</title>
+<meta name="description" content="A clifftop luxury resort in Gokarna, Karnataka, with sea-facing rooms, an infinity pool over the Arabian Sea, cliffside spa, and sunset dining. Book direct.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.aurameridian.com/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Resort",
+  "name": "Aura Meridian",
+  "description": "A clifftop luxury resort in Gokarna, Karnataka, with sea-facing rooms, an infinity pool over the Arabian Sea, cliffside spa, and sunset dining.",
+  "address": {"@type": "PostalAddress", "streetAddress": "Cliffside Road", "addressLocality": "Gokarna", "addressRegion": "Karnataka", "postalCode": "581326", "addressCountry": "IN"},
+  "geo": { "@type": "GeoCoordinates", "latitude": 14.5479, "longitude": 74.3188 },
+  "telephone": "+91-98765-43210",
+  "priceRange": "₹8,000 – ₹42,000",
+  "hasMap": "https://www.google.com/maps?q=14.5479,74.3188",
+  "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Infinity Pool"},
+    {"@type": "LocationFeatureSpecification", "name": "Cliffside Ayurveda Spa"},
+    {"@type": "LocationFeatureSpecification", "name": "Private Beach Cove"},
+    {"@type": "LocationFeatureSpecification", "name": "Fine Dining Restaurant"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is the best clifftop resort in Gokarna?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Aura Meridian sits directly on the Gokarna cliffline with sea-facing rooms and an infinity pool overlooking the Arabian Sea, roughly 6 km from Gokarna town."}},
+    {"@type": "Question", "name": "How far is Aura Meridian from Gokarna town and Om Beach?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Aura Meridian is approximately 6 km from Gokarna town and 8 km from Om Beach, about 245 km from Bangalore by road."}},
+    {"@type": "Question", "name": "What room types does Aura Meridian offer?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Aura Meridian offers four room categories: Sea View Room, Cliff Suite, Horizon Villa, and the Presidential Cliff Residence, ranging from ₹8,000 to ₹42,000 per night."}}
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family:'Jost',sans-serif; background:#0F1115; color:#F1EEE9; font-weight:400; font-size:17px; line-height:1.7; }
+  h1,h2,h3 { font-family:'Cormorant Garamond',serif; font-weight:700; letter-spacing:0.01em; }
+  html { scroll-behavior:smooth; }
+  .eyebrow { letter-spacing:0.3em; }
+  .light-section { background:#F7F5F1; color:#15171C; }
+  .accent { color:#9C8556; }
+  .accent-btn { background: linear-gradient(90deg,#9C8556,#C7B27E); color:#0F1115; }
+  .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border:1px solid rgba(255,255,255,0.09); }
+  .reveal { opacity:0; transform:translateY(24px); transition:all .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.show { opacity:1; transform:translateY(0); }
+
+  .hero-slide { position:absolute; inset:0; opacity:0; transition:opacity 1.8s ease; overflow:hidden; }
+  .hero-slide.active { opacity:1; }
+  .hero-slide .img-bg { width:100%; height:100%; background-size:cover; background-position:center; animation: kenburns 12s ease-in-out infinite alternate; }
+  @keyframes kenburns { from { transform:scale(1); } to { transform:scale(1.12); } }
+  .hero-text-shadow { text-shadow:0 2px 30px rgba(0,0,0,0.7); }
+  .dot { width:10px; height:10px; border-radius:50%; background:rgba(241,238,233,0.35); transition:.4s; cursor:pointer; }
+  .dot.active { background:#9C8556; transform:scale(1.4); }
+  .hero-h1 { font-size:clamp(3rem, 6.5vw, 6rem); line-height:1.05; }
+  .card-hover { transition: transform .5s ease, box-shadow .5s ease; }
+  .card-hover:hover { transform: translateY(-6px); }
+
+  .gallery-tab.active { background:#9C8556; color:#0F1115; }
+  .gallery-item.hidden-item { display:none; }
+
+  #chatPanel { position:fixed; bottom:96px; right:24px; width:340px; max-width:90vw; height:440px; background:#14161B; border:1px solid rgba(255,255,255,0.1); border-radius:16px; box-shadow:0 20px 50px rgba(0,0,0,0.5); flex-direction:column; overflow:hidden; z-index:60; display:none; }
+  #chatPanel.chat-open { display:flex; }
+  #chatMessages { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .msg-bot { align-self:flex-start; background:#232730; color:#F1EEE9; padding:10px 14px; border-radius:14px 14px 14px 2px; max-width:85%; font-size:14px; }
+  .msg-user { align-self:flex-end; background:#9C8556; color:#0F1115; padding:10px 14px; border-radius:14px 14px 2px 14px; max-width:85%; font-size:14px; }
+  .quick-btn { border:1px solid #9C8556; color:#9C8556; padding:6px 12px; border-radius:20px; font-size:13px; cursor:pointer; transition:.2s; background:transparent; }
+  .quick-btn:hover { background:#9C8556; color:#0F1115; }
+</style>
+</head>
+<body>
+
+<header class="fixed top-0 w-full bg-[#0F1115]/95 backdrop-blur border-b border-white/10 z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="leading-tight">
+      <span class="block text-2xl tracking-wide" style="font-family:'Cormorant Garamond',serif;">Aura Meridian</span>
+      <span class="block text-[11px] tracking-[0.3em] uppercase accent">Luxury Resort</span>
+    </div>
+    <nav class="hidden lg:flex gap-7 text-base tracking-wide">
+      <a href="#home" class="hover:text-[#9C8556] transition">Home</a>
+      <a href="#rooms" class="hover:text-[#9C8556] transition">Rooms &amp; Suites</a>
+      <a href="#activities" class="hover:text-[#9C8556] transition">Activities</a>
+      <a href="#spa" class="hover:text-[#9C8556] transition">Spa &amp; Wellness</a>
+      <a href="#gallery" class="hover:text-[#9C8556] transition">Gallery</a>
+      <a href="#stories" class="hover:text-[#9C8556] transition">Stories</a>
+      <a href="#contact" class="hover:text-[#9C8556] transition">Contact</a>
+    </nav>
+    <a href="#booking" class="hidden lg:inline-block accent-btn px-6 py-3 rounded-full text-base tracking-wide font-medium hover:opacity-90 transition">Reserve</a>
+    <button id="menuBtn" class="lg:hidden text-3xl">☰</button>
+  </div>
+  <nav id="mobileNav" class="hidden lg:hidden bg-[#0F1115]/98 px-6 pb-4 space-y-3 text-base">
+    <a href="#home" class="block">Home</a><a href="#rooms" class="block">Rooms &amp; Suites</a><a href="#activities" class="block">Activities</a>
+    <a href="#spa" class="block">Spa &amp; Wellness</a><a href="#gallery" class="block">Gallery</a>
+    <a href="#stories" class="block">Stories</a><a href="#contact" class="block">Contact</a>
+    <a href="#booking" class="block text-[#9C8556]">Reserve</a>
+  </nav>
+</header>
+
+<section id="home" class="relative min-h-screen flex items-end overflow-hidden bg-[#0F1115]">
+  <div class="hero-slide active" data-slide="0"><div class="img-bg" style="background-image:url('https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=1600&q=80');"></div></div>
+  <div class="hero-slide" data-slide="1"><div class="img-bg" style="background-image:url('https://images.unsplash.com/photo-1495954484750-af469f2f9be5?auto=format&fit=crop&w=1600&q=80');"></div></div>
+  <div class="hero-slide" data-slide="2"><div class="img-bg" style="background-image:url('https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=80');"></div></div>
+  <div class="hero-slide" data-slide="3"><div class="img-bg" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');"></div></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0F1115] via-[#0F1115]/45 to-[#0F1115]/10 pointer-events-none"></div>
+  <div class="absolute right-6 top-1/2 -translate-y-1/2 flex flex-col gap-3 z-20">
+    <span class="dot active" data-dot="0"></span><span class="dot" data-dot="1"></span>
+    <span class="dot" data-dot="2"></span><span class="dot" data-dot="3"></span>
+  </div>
+  <div class="relative max-w-5xl mx-auto px-6 pb-20 pt-28 text-white hero-text-shadow z-10">
+    <p class="eyebrow accent uppercase text-base mb-6">Gokarna, Karnataka</p>
+    <h1 class="hero-h1 mb-7">The Cliff, The Sea,<br>The Silence In Between</h1>
+    <p class="text-xl text-white/85 max-w-xl mb-10">Aura Meridian sits where the Gokarna coastline breaks into cliff — twenty rooms, one horizon, and nowhere else you need to be.</p>
+    <div class="flex flex-wrap gap-4 mb-16">
+      <a href="#booking" class="accent-btn px-9 py-4 rounded-full tracking-wide font-medium text-lg hover:opacity-90 transition">Reserve Your Stay</a>
+      <a href="#rooms" class="glass px-9 py-4 rounded-full tracking-wide text-lg hover:border-[#9C8556] transition">Explore Rooms</a>
+    </div>
+    <div class="grid grid-cols-3 gap-4 max-w-2xl">
+      <div class="reveal glass rounded-xl p-5">
+        <p class="text-4xl accent mb-1" style="font-family:'Cormorant Garamond',serif;">04</p>
+        <p class="text-sm text-white/80">Room Categories</p>
+        <p class="text-xs text-white/50 mt-1">Sea View to Presidential Cliff</p>
+      </div>
+      <div class="reveal glass rounded-xl p-5">
+        <p class="text-4xl accent mb-1" style="font-family:'Cormorant Garamond',serif;">18</p>
+        <p class="text-sm text-white/80">Cliffside Rooms</p>
+        <p class="text-xs text-white/50 mt-1">Each facing open water</p>
+      </div>
+      <div class="reveal glass rounded-xl p-5">
+        <p class="text-4xl accent mb-1" style="font-family:'Cormorant Garamond',serif;">24/7</p>
+        <p class="text-sm text-white/80">Estate Concierge</p>
+        <p class="text-xs text-white/50 mt-1">One line, always answered</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiences" class="light-section px-6 py-28">
+  <div class="max-w-6xl mx-auto">
+    <p class="eyebrow text-[#6E5A34] uppercase text-base mb-4 text-center">Experiences</p>
+    <h2 class="text-5xl md:text-6xl text-center mb-5">Built Around the Water</h2>
+    <p class="text-center text-[#15171C]/60 text-lg max-w-2xl mx-auto mb-16">Six ideas Aura Meridian was designed around, none of them borrowed from a standard hotel checklist.</p>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="reveal card-hover bg-white rounded-xl p-9 shadow-sm">
+        <svg class="w-10 h-10 accent mb-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M3 17c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0M3 21h18M6 17V7a2 2 0 012-2h8a2 2 0 012 2v10"/></svg>
+        <p class="text-3xl mb-3">The Vanishing Pool</p>
+        <p class="text-[#15171C]/65 text-lg">An edge engineered to disappear into the Arabian Sea, so the horizon is never broken.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-9 shadow-sm">
+        <svg class="w-10 h-10 accent mb-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M4 19h16M6 19V9a2 2 0 012-2h8a2 2 0 012 2v10M9 7V4h6v3"/></svg>
+        <p class="text-3xl mb-3">The Tide Table</p>
+        <p class="text-[#15171C]/65 text-lg">Konkan coastal cooking, plated table-side, with every seat facing open water.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-9 shadow-sm">
+        <svg class="w-10 h-10 accent mb-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M4 15c4-6 12-6 16 0M2 9c6-8 14-8 20 0"/></svg>
+        <p class="text-3xl mb-3">A Cove of Our Own</p>
+        <p class="text-[#15171C]/65 text-lg">Shoreline reachable only by the resort's private cliff path — no crowds, no vendors.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-9 shadow-sm">
+        <svg class="w-10 h-10 accent mb-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M7 7l10 10M17 7L7 17"/></svg>
+        <p class="text-3xl mb-3">Current & Sail</p>
+        <p class="text-[#15171C]/65 text-lg">Kayaking, snorkeling, and sunset sailing, arranged the same day through our own boatmen.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-9 shadow-sm">
+        <svg class="w-10 h-10 accent mb-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M12 8v4l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg>
+        <p class="text-3xl mb-3">A Line That's Always On</p>
+        <p class="text-[#15171C]/65 text-lg">One dedicated contact for your entire stay, reachable at any hour for anything at all.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-9 shadow-sm">
+        <svg class="w-10 h-10 accent mb-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M12 3c-2 2.5-3 5-3 7a3 3 0 006 0c0-2-1-4.5-3-7zM6 21c1-4 3-6 6-6s5 2 6 6"/></svg>
+        <p class="text-3xl mb-3">Tidal Spa Rituals</p>
+        <p class="text-[#15171C]/65 text-lg">Ayurveda and sound therapy timed to the tide. <a href="#spa" class="underline">See treatments →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rooms" class="bg-[#0F1115] py-28">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="eyebrow accent uppercase text-base mb-4 text-center">Accommodation</p>
+    <h2 class="text-5xl md:text-6xl text-center mb-16">Rooms &amp; Suites</h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="reveal card-hover glass group rounded-xl overflow-hidden">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Sea View Room">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0F1115]/85 to-transparent"></div>
+          <span class="absolute bottom-4 left-5 accent text-base tracking-wide">₹8,000 / night</span>
+        </div>
+        <div class="p-7"><p class="text-2xl mb-2">Sea View Room</p><p class="text-white/60 text-base">Queen bed · Private balcony · Breakfast included</p></div>
+      </div>
+      <div class="reveal card-hover glass group rounded-xl overflow-hidden border border-[#9C8556]/50">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Cliff Suite">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0F1115]/85 to-transparent"></div>
+          <span class="absolute top-4 right-5 accent-btn text-sm px-3 py-1 rounded-full tracking-wide font-medium">Most booked</span>
+          <span class="absolute bottom-4 left-5 accent text-base tracking-wide">₹13,000 / night</span>
+        </div>
+        <div class="p-7"><p class="text-2xl mb-2">Cliff Suite</p><p class="text-white/60 text-base">King bed · Private deck · Sunset yoga included</p></div>
+      </div>
+      <div class="reveal card-hover glass group rounded-xl overflow-hidden">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Horizon Villa">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0F1115]/85 to-transparent"></div>
+          <span class="absolute bottom-4 left-5 accent text-base tracking-wide">₹28,000 / night</span>
+        </div>
+        <div class="p-7"><p class="text-2xl mb-2">Horizon Villa</p><p class="text-white/60 text-base">Two bedrooms · Private plunge pool</p></div>
+      </div>
+      <div class="reveal card-hover glass group rounded-xl overflow-hidden border border-[#C7B27E]/70">
+        <div class="relative h-64 overflow-hidden">
+          <img src="images/presidential-suite.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Presidential Cliff Residence">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0F1115]/85 to-transparent"></div>
+          <span class="absolute top-4 right-5 accent-btn text-sm px-3 py-1 rounded-full tracking-wide font-medium">Signature</span>
+          <span class="absolute bottom-4 left-5 accent text-base tracking-wide">₹42,000 / night</span>
+        </div>
+        <div class="p-7"><p class="text-2xl mb-2">Presidential Cliff Residence</p><p class="text-white/60 text-base">Three bedrooms · Private infinity edge · Dedicated butler</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="activities" class="bg-[#0F1115] py-28">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="eyebrow accent uppercase text-base mb-4 text-center">Beyond the Resort</p>
+    <h2 class="text-5xl md:text-6xl text-center mb-5 text-white">Activities</h2>
+    <p class="text-center text-white/60 text-lg max-w-2xl mx-auto mb-16">Curated coastal adventures, arranged same-day through the estate's own crew.</p>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="reveal card-hover glass group rounded-xl overflow-hidden">
+        <div class="h-64 overflow-hidden"><img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=900&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Kayaking along the cliffline"></div>
+        <div class="p-6"><p class="text-2xl mb-1 text-white">Cliffline Kayaking</p><p class="text-white/60 text-sm">Guided routes along the coast, dawn or dusk departures.</p></div>
+      </div>
+      <div class="reveal card-hover glass group rounded-xl overflow-hidden">
+        <div class="h-64 overflow-hidden"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Sunset sailing"></div>
+        <div class="p-6"><p class="text-2xl mb-1 text-white">Sunset Sail</p><p class="text-white/60 text-sm">A private boat, timed precisely to the day's sunset.</p></div>
+      </div>
+      <div class="reveal card-hover glass group rounded-xl overflow-hidden">
+        <div class="h-64 overflow-hidden"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Snorkeling near the cove"></div>
+        <div class="p-6"><p class="text-2xl mb-1 text-white">Cove Snorkeling</p><p class="text-white/60 text-sm">Reef access exclusive to Aura Meridian's private shoreline.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spa" class="light-section px-6 py-28">
+  <div class="max-w-6xl mx-auto">
+    <p class="eyebrow text-[#6E5A34] uppercase text-base mb-4 text-center">Wellness</p>
+    <h2 class="text-5xl md:text-6xl text-center mb-5">Spa &amp; Wellness</h2>
+    <p class="text-center text-[#15171C]/60 text-lg max-w-2xl mx-auto mb-16">Original rituals designed around tide, elevation, and stillness.</p>
+    <div class="grid md:grid-cols-2 gap-8 mb-16">
+      <div class="reveal rounded-xl overflow-hidden h-80"><img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover" alt="Cliffside spa treatment room"></div>
+      <div class="reveal rounded-xl overflow-hidden h-80"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover" alt="Spa relaxation lounge"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="reveal card-hover bg-white rounded-xl p-8 shadow-sm">
+        <p class="text-2xl mb-1">Tidal Reset</p>
+        <p class="accent text-sm mb-3">55 min · ₹4,500</p>
+        <p class="text-[#15171C]/65">A flowing full-body massage sequenced to match a resting tide.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-8 shadow-sm">
+        <p class="text-2xl mb-1">Deep Current Therapy</p>
+        <p class="accent text-sm mb-3">60 min · ₹5,800</p>
+        <p class="text-[#15171C]/65">Focused deep-tissue work for chronic tension held in the shoulders and back.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-8 shadow-sm">
+        <p class="text-2xl mb-1">Botanical Steam Ritual</p>
+        <p class="accent text-sm mb-3">75 min · ₹5,200</p>
+        <p class="text-[#15171C]/65">Cold-pressed coastal botanicals, worked into the skin through a guided steam sequence.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-8 shadow-sm">
+        <p class="text-2xl mb-1">Cliffstone Therapy</p>
+        <p class="accent text-sm mb-3">90 min · ₹6,900</p>
+        <p class="text-[#15171C]/65">Heated basalt stones from the estate's own cliff face, paired with slow massage.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-8 shadow-sm">
+        <p class="text-2xl mb-1">Radiance Ritual</p>
+        <p class="accent text-sm mb-3">60 min · ₹4,900</p>
+        <p class="text-[#15171C]/65">An organic, coastal-botanical facial designed to counter sun and salt exposure.</p>
+      </div>
+      <div class="reveal card-hover bg-white rounded-xl p-8 shadow-sm">
+        <p class="text-2xl mb-1">Shared Serenity</p>
+        <p class="accent text-sm mb-3">90 min · ₹11,800</p>
+        <p class="text-[#15171C]/65">A side-by-side session for two, in a private cliffside suite with its own deck.</p>
+      </div>
+    </div>
+    <div class="text-center mt-14">
+      <a href="#booking" class="accent-btn px-9 py-4 rounded-full tracking-wide font-medium text-lg hover:opacity-90 transition inline-block">Book a Spa Session</a>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="bg-[#0F1115] py-28">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="eyebrow accent uppercase text-base mb-4 text-center">Gallery</p>
+    <h2 class="text-5xl md:text-6xl text-center mb-5">Visual Journey</h2>
+    <p class="text-center text-white/60 text-lg max-w-2xl mx-auto mb-10">A closer look at Aura Meridian, across rooms, dining, spa, and the coastline itself.</p>
+    <div class="flex flex-wrap justify-center gap-3 mb-12">
+      <button class="gallery-tab active glass px-5 py-2 rounded-full text-sm" data-filter="all">All</button>
+      <button class="gallery-tab glass px-5 py-2 rounded-full text-sm" data-filter="rooms">Rooms</button>
+      <button class="gallery-tab glass px-5 py-2 rounded-full text-sm" data-filter="amenities">Amenities</button>
+      <button class="gallery-tab glass px-5 py-2 rounded-full text-sm" data-filter="dining">Dining</button>
+      <button class="gallery-tab glass px-5 py-2 rounded-full text-sm" data-filter="spa">Spa</button>
+      <button class="gallery-tab glass px-5 py-2 rounded-full text-sm" data-filter="resort">Resort</button>
+    </div>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-5" id="galleryGrid">
+      <div class="gallery-item group relative rounded-xl overflow-hidden h-64" data-cat="resort">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Beachfront view">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4"><p class="text-white text-sm">Beachfront View · Resort</p></div>
+      </div>
+      <div class="gallery-item group relative rounded-xl overflow-hidden h-64" data-cat="rooms">
+        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Sea View Room interior">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4"><p class="text-white text-sm">Sea View Room · Rooms</p></div>
+      </div>
+      <div class="gallery-item group relative rounded-xl overflow-hidden h-64" data-cat="amenities">
+        <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Infinity pool">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4"><p class="text-white text-sm">The Vanishing Pool · Amenities</p></div>
+      </div>
+      <div class="gallery-item group relative rounded-xl overflow-hidden h-64" data-cat="dining">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Clifftop dining">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4"><p class="text-white text-sm">The Tide Table · Dining</p></div>
+      </div>
+      <div class="gallery-item group relative rounded-xl overflow-hidden h-64" data-cat="spa">
+        <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Spa treatment room">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4"><p class="text-white text-sm">Cliffstone Therapy · Spa</p></div>
+      </div>
+      <div class="gallery-item group relative rounded-xl overflow-hidden h-64" data-cat="rooms">
+        <img src="images/presidential-suite.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Presidential Cliff Residence">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4"><p class="text-white text-sm">Presidential Cliff Residence · Rooms</p></div>
+      </div>
+      <div class="gallery-item group relative rounded-xl overflow-hidden h-64" data-cat="resort">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Serene coastline">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4"><p class="text-white text-sm">A Cove of Our Own · Resort</p></div>
+      </div>
+      <div class="gallery-item group relative rounded-xl overflow-hidden h-64" data-cat="amenities">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Water sports">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4"><p class="text-white text-sm">Current &amp; Sail · Amenities</p></div>
+      </div>
+      <div class="gallery-item group relative rounded-xl overflow-hidden h-64" data-cat="spa">
+        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Spa lounge">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4"><p class="text-white text-sm">Wellness Lounge · Spa</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stories" class="light-section px-6 py-28">
+  <div class="max-w-6xl mx-auto">
+    <p class="eyebrow text-[#6E5A34] uppercase text-base mb-4 text-center">Stories</p>
+    <h2 class="text-5xl md:text-6xl text-center mb-16">From Those Who've Stayed</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="reveal bg-white rounded-xl p-9 shadow-sm">
+        <p class="text-[#15171C]/75 text-lg leading-relaxed mb-7">"We booked three nights and stayed five."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full accent-btn flex items-center justify-center text-base font-medium">RM</div>
+          <div><p class="text-base">Ritika &amp; Manish</p><p class="text-sm text-[#15171C]/50">Bengaluru · Anniversary</p></div>
+        </div>
+      </div>
+      <div class="reveal bg-white rounded-xl p-9 shadow-sm">
+        <p class="text-[#15171C]/75 text-lg leading-relaxed mb-7">"The Cliff Suite's deck is worth the whole trip alone."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full accent-btn flex items-center justify-center text-base font-medium">AK</div>
+          <div><p class="text-base">Arjun Kamath</p><p class="text-sm text-[#15171C]/50">Mumbai · Solo</p></div>
+        </div>
+      </div>
+      <div class="reveal bg-white rounded-xl p-9 shadow-sm">
+        <p class="text-[#15171C]/75 text-lg leading-relaxed mb-7">"Finally got a quiet dinner alone, kids loved the cove."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full accent-btn flex items-center justify-center text-base font-medium">TF</div>
+          <div><p class="text-base">The Fernandes Family</p><p class="text-sm text-[#15171C]/50">Goa · Family</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="bg-[#0F1115] py-28">
+  <div class="max-w-3xl mx-auto px-6">
+    <p class="eyebrow accent uppercase text-base mb-4 text-center">Reservations</p>
+    <h2 class="text-5xl md:text-6xl text-center mb-5">Begin Your Stay</h2>
+    <p class="text-center text-white/60 text-lg mb-14">A member of our reservations team confirms every booking personally.</p>
+    <form class="grid gap-5" onsubmit="event.preventDefault(); alert('Demo form — connect this to your CRM / n8n workflow.');">
+      <div class="grid md:grid-cols-2 gap-5">
+        <div><label class="block text-sm tracking-wide text-white/50 mb-2">Full Name *</label><input class="w-full glass rounded-md px-4 py-3.5 text-base outline-none" required></div>
+        <div><label class="block text-sm tracking-wide text-white/50 mb-2">Phone *</label><input class="w-full glass rounded-md px-4 py-3.5 text-base outline-none" required></div>
+      </div>
+      <div><label class="block text-sm tracking-wide text-white/50 mb-2">Email</label><input type="email" class="w-full glass rounded-md px-4 py-3.5 text-base outline-none"></div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div><label class="block text-sm tracking-wide text-white/50 mb-2">Check-in *</label><input type="date" class="w-full glass rounded-md px-4 py-3.5 text-base outline-none" required></div>
+        <div><label class="block text-sm tracking-wide text-white/50 mb-2">Check-out *</label><input type="date" class="w-full glass rounded-md px-4 py-3.5 text-base outline-none" required></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div><label class="block text-sm tracking-wide text-white/50 mb-2">Adults</label><input type="number" min="1" value="2" class="w-full glass rounded-md px-4 py-3.5 text-base outline-none"></div>
+        <div><label class="block text-sm tracking-wide text-white/50 mb-2">Children</label><input type="number" min="0" value="0" class="w-full glass rounded-md px-4 py-3.5 text-base outline-none"></div>
+      </div>
+      <div>
+        <label class="block text-sm tracking-wide text-white/50 mb-3">Room Type — tap to see all categories and pricing</label>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="glass rounded-md px-4 py-3.5 text-base flex justify-between items-center cursor-pointer hover:border-[#9C8556] transition">
+            <span>Sea View Room</span><span class="accent">₹8,000/night</span>
+            <input type="radio" name="roomType" value="Sea View Room" class="hidden" checked>
+          </label>
+          <label class="glass rounded-md px-4 py-3.5 text-base flex justify-between items-center cursor-pointer hover:border-[#9C8556] transition">
+            <span>Cliff Suite</span><span class="accent">₹13,000/night</span>
+            <input type="radio" name="roomType" value="Cliff Suite" class="hidden">
+          </label>
+          <label class="glass rounded-md px-4 py-3.5 text-base flex justify-between items-center cursor-pointer hover:border-[#9C8556] transition">
+            <span>Horizon Villa</span><span class="accent">₹28,000/night</span>
+            <input type="radio" name="roomType" value="Horizon Villa" class="hidden">
+          </label>
+          <label class="glass rounded-md px-4 py-3.5 text-base flex justify-between items-center cursor-pointer hover:border-[#9C8556] transition">
+            <span>Presidential Cliff Residence</span><span class="accent">₹42,000/night</span>
+            <input type="radio" name="roomType" value="Presidential Cliff Residence" class="hidden">
+          </label>
+        </div>
+      </div>
+      <div><label class="block text-sm tracking-wide text-white/50 mb-2">Special Requests</label><textarea rows="3" class="w-full glass rounded-md px-4 py-3.5 text-base outline-none" placeholder="Anniversary, dietary needs, early check-in..."></textarea></div>
+      <button class="accent-btn tracking-wide rounded-full py-4 mt-2 font-medium text-lg hover:opacity-90 transition">Proceed to Reservation</button>
+    </form>
+  </div>
+</section>
+
+<section id="contact" class="bg-[#0F1115] py-24 border-t border-white/5">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <p class="eyebrow accent uppercase text-base mb-4">Find Us</p>
+    <h2 class="text-4xl mb-6">Cliffside Road, Gokarna, Karnataka</h2>
+    <p class="text-white/70 text-lg">+91 98765 43210 · reservations@aurameridian.com</p>
+  </div>
+</section>
+
+<footer class="bg-[#0B0D11] text-white/60 pt-16 pb-8">
+  <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 text-base">
+    <div>
+      <p class="text-white text-3xl mb-1" style="font-family:'Cormorant Garamond',serif;">Aura Meridian</p>
+      <p class="text-xs tracking-[0.3em] uppercase accent mb-4">Luxury Resort</p>
+      <p class="mb-5 leading-relaxed">A clifftop resort on the Gokarna coast, built around one uninterrupted view of the Arabian Sea.</p>
+      <div class="space-y-3">
+        <p class="flex items-center gap-3"><svg class="w-5 h-5 accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-11a7 7 0 1114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Cliffside Road, Gokarna, Karnataka</p>
+        <p class="flex items-center gap-3"><svg class="w-5 h-5 accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L8 9.7a16 16 0 006.3 6.3l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z"/></svg> +91 98765 43210</p>
+        <p class="flex items-center gap-3"><svg class="w-5 h-5 accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg> reservations@aurameridian.com</p>
+      </div>
+      <div class="flex gap-4 mt-7">
+        <a href="#" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:text-[#9C8556] transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:text-[#9C8556] transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="YouTube" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:text-[#9C8556] transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12s0-3.2-.4-4.6a2.5 2.5 0 00-1.8-1.8C18.4 5.2 12 5.2 12 5.2s-6.4 0-7.8.4A2.5 2.5 0 002.4 7.4C2 8.8 2 12 2 12s0 3.2.4 4.6a2.5 2.5 0 001.8 1.8c1.4.4 7.8.4 7.8.4s6.4 0 7.8-.4a2.5 2.5 0 001.8-1.8C22 15.2 22 12 22 12z"/><path d="M10 15l5-3-5-3z" fill="#0B0D11"/></svg></a>
+      </div>
+    </div>
+    <div><p class="text-white mb-3 tracking-wide">Accommodation</p><ul class="space-y-2">
+      <li><a href="#rooms" class="hover:text-[#9C8556]">Sea View Room</a></li><li><a href="#rooms" class="hover:text-[#9C8556]">Cliff Suite</a></li><li><a href="#rooms" class="hover:text-[#9C8556]">Horizon Villa</a></li><li><a href="#rooms" class="hover:text-[#9C8556]">Presidential Cliff Residence</a></li>
+    </ul></div>
+    <div><p class="text-white mb-3 tracking-wide">Experiences</p><ul class="space-y-2">
+      <li><a href="#experiences" class="hover:text-[#9C8556]">The Vanishing Pool</a></li><li><a href="#spa" class="hover:text-[#9C8556]">Spa &amp; Wellness</a></li><li><a href="#experiences" class="hover:text-[#9C8556]">The Tide Table</a></li><li><a href="#experiences" class="hover:text-[#9C8556]">Current &amp; Sail</a></li>
+    </ul></div>
+    <div><p class="text-white mb-3 tracking-wide">Support</p><ul class="space-y-2">
+      <li><a href="#contact" class="hover:text-[#9C8556]">Contact Us</a></li><li><a href="#booking" class="hover:text-[#9C8556]">Reservations</a></li><li><a href="#" class="hover:text-[#9C8556]">FAQ</a></li><li><a href="#" class="hover:text-[#9C8556]">Privacy Policy</a></li>
+    </ul></div>
+  </div>
+  <p class="text-center text-sm mt-12 text-white/40">© 2026 Aura Meridian. Crafted with care for extraordinary experiences.</p>
+</footer>
+
+<div id="chatPanel">
+  <div class="accent-btn px-4 py-3 flex items-center justify-between">
+    <div>
+      <p class="font-medium text-sm">Aura Meridian</p>
+      <p class="text-xs opacity-80">● Online</p>
+    </div>
+    <button id="chatClose" class="text-lg leading-none">✕</button>
+  </div>
+  <div id="chatMessages"></div>
+  <div id="chatQuickReplies" class="px-3 pb-2 flex flex-wrap gap-2"></div>
+  <form id="chatForm" class="flex border-t border-white/10">
+    <input id="chatInput" type="text" placeholder="Type a message..." class="flex-1 bg-transparent px-4 py-3 text-sm text-white outline-none">
+    <button type="submit" class="px-4 accent">Send</button>
+  </form>
+</div>
+
+<div class="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
+  <a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp us" class="w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg hover:scale-105 transition">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" class="w-7 h-7"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.1-1.33A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.4-1.19l-.31-.18-3.02.79.81-2.94-.2-.31A7.93 7.93 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.32-5.83c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.44-1.34-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+  </a>
+  <button id="chatToggle" aria-label="Chat with us" class="w-14 h-14 rounded-full accent-btn flex items-center justify-center shadow-lg hover:scale-105 transition">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0F1115" stroke-width="2" class="w-6 h-6"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+</div>
+
+<script>
+  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.toggle('hidden'));
+
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.dot');
+  let current = 0;
+  function showSlide(i) {
+    slides.forEach(s => s.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    slides[i].classList.add('active'); dots[i].classList.add('active');
+    current = i;
+  }
+  dots.forEach(dot => dot.addEventListener('click', () => showSlide(parseInt(dot.dataset.dot))));
+  setInterval(() => showSlide((current + 1) % slides.length), 5000);
+
+  document.querySelectorAll('input[name="roomType"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('label:has(input[name="roomType"])').forEach(l => l.classList.remove('border-[#9C8556]'));
+      radio.closest('label').classList.add('border-[#9C8556]');
+    });
+  });
+
+  document.querySelectorAll('.gallery-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.gallery-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        item.classList.toggle('hidden-item', filter !== 'all' && item.dataset.cat !== filter);
+      });
+    });
+  });
+
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const chatPanel = document.getElementById('chatPanel');
+  const chatToggle = document.getElementById('chatToggle');
+  const chatClose = document.getElementById('chatClose');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatQuickReplies = document.getElementById('chatQuickReplies');
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+
+  let chatState = 'greeting';
+  let guestName = '';
+
+  function addMessage(text, from) {
+    const div = document.createElement('div');
+    div.className = from === 'bot' ? 'msg-bot' : 'msg-user';
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function setQuickReplies(options) {
+    chatQuickReplies.innerHTML = '';
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'quick-btn';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => handleUserInput(opt));
+      chatQuickReplies.appendChild(btn);
+    });
+  }
+
+  function startChat() {
+    if (chatMessages.children.length > 0) return;
+    addMessage("Welcome to Aura Meridian! How may I assist you today?", 'bot');
+    setQuickReplies(['Book a Cliff Suite', 'Ask about Spa', 'Check Availability']);
+    chatState = 'greeting';
+  }
+
+  function handleUserInput(text) {
+    addMessage(text, 'user');
+    setQuickReplies([]);
+
+    if (chatState === 'greeting') {
+      if (text.toLowerCase().includes('spa')) {
+        addMessage("Our Spa & Wellness menu ranges from ₹4,500 to ₹11,800 — Tidal Reset and Cliffstone Therapy are guest favourites. Shall I note you down for a session?", 'bot');
+        setQuickReplies(['Yes, book me a spa session', 'Just browsing']);
+        chatState = 'spa_interest';
+      } else {
+        addMessage("Wonderful choice — let's get you booked. What's your name?", 'bot');
+        chatState = 'ask_name';
+      }
+    } else if (chatState === 'spa_interest') {
+      if (text.toLowerCase().includes('yes')) {
+        addMessage("Lovely — what's your name?", 'bot');
+        chatState = 'ask_name';
+      } else {
+        addMessage("No problem — feel free to explore the Spa & Wellness section, and I'm here whenever you're ready.", 'bot');
+        chatState = 'greeting';
+        setQuickReplies(['Book a Cliff Suite', 'Ask about Spa', 'Check Availability']);
+      }
+    } else if (chatState === 'ask_name') {
+      guestName = text;
+      addMessage(`Nice to meet you, ${guestName}! Could you share your number so our concierge can follow up?`, 'bot');
+      chatState = 'ask_phone';
+    } else if (chatState === 'ask_phone') {
+      addMessage(`Thank you, ${guestName}! Our concierge will reach out on ${text} shortly to confirm the details. You can also complete your reservation directly below.`, 'bot');
+      setQuickReplies(['Go to Booking Form']);
+      chatState = 'done';
+    } else if (chatState === 'done') {
+      document.querySelector('a[href="#booking"]').scrollIntoView({behavior:'smooth'});
+      chatPanel.classList.remove('chat-open');
+    }
+  }
+
+  chatToggle.addEventListener('click', () => {
+    chatPanel.classList.toggle('chat-open');
+    if (chatPanel.classList.contains('chat-open')) startChat();
+  });
+  chatClose.addEventListener('click', () => chatPanel.classList.remove('chat-open'));
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = chatInput.value.trim();
+    if (!val) return;
+    handleUserInput(val);
+    chatInput.value = '';
+  });
+</script>
+
+</body>
+</html>
